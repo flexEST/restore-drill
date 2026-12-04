@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "name": "inventory schema",
+      "sql": "SELECT string_agg(column_name || ':' || data_type || ':' || is_nullable, ',' ORDER BY ordinal_position) FROM information_schema.columns WHERE table_schema='public' AND table_name='inventory'",
+      "expected": "sku:text:NO,quantity:integer:NO"
+    },
+    {
+      "name": "inventory count",
+      "sql": "SELECT count(*) FROM public.inventory",
+      "expected": 2
+    },
+    {
+      "name": "critical lookup",
+      "sql": "SELECT quantity FROM public.inventory WHERE sku='coffee'",
+      "expected": 8
+    }
+  ]
+}
